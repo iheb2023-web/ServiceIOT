@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ParkingApi/ParkingApi.csproj" />
+  <Project Path="ParkingConsole/ParkingConsole.csproj" />
+  <Project Path="ParkingTest/ParkingTest.csproj" />
+</Solution>

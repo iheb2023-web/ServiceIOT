@@ -1,0 +1,186 @@
+@baseUrl = http://localhost:5217
+@contentType = application/json
+
+### ========================================
+### PARTIE 1 - GET : Récupération des places
+### ========================================
+
+### GET toutes les places (sans pagination)
+GET {{baseUrl}}/api/place
+
+### GET toutes les places avec pagination (page 1, 5 éléments)
+GET {{baseUrl}}/api/place?page=1&pageSize=5
+
+### GET toutes les places avec pagination (page 2)
+GET {{baseUrl}}/api/place?page=2&pageSize=5
+
+### GET toutes les places avec pagination (valeurs par défaut)
+GET {{baseUrl}}/api/place?page=1&pageSize=10
+
+### GET une place par ID
+GET {{baseUrl}}/api/place/1
+
+### GET places libres
+GET {{baseUrl}}/api/place/libres
+
+### GET places d'un étage spécifique
+GET {{baseUrl}}/api/place/etage/2
+
+### GET résumé du parking
+GET {{baseUrl}}/api/place/resume
+
+### ========================================
+### PARTIE 2 - POST : Créer une place
+### ========================================
+
+### POST créer une nouvelle place (valide)
+POST {{baseUrl}}/api/place
+Content-Type: {{contentType}}
+
+{
+  "numero": 505,
+  "etage": 5,
+  "description": "Nouvelle place test"
+}
+
+### POST créer une place (validation échouée - numéro invalide)
+POST {{baseUrl}}/api/place
+Content-Type: {{contentType}}
+
+{
+  "numero": 9999,
+  "etage": 5,
+  "description": "Numéro trop grand"
+}
+
+### POST créer une place (validation échouée - étage invalide)
+POST {{baseUrl}}/api/place
+Content-Type: {{contentType}}
+
+{
+  "numero": 505,
+  "etage": 99,
+  "description": "Étage invalide"
+}
+
+### POST créer une place (validation échouée - champs manquants)
+POST {{baseUrl}}/api/place
+Content-Type: {{contentType}}
+
+{
+  "description": "Champs obligatoires manquants"
+}
+
+### ========================================
+### PARTIE 3 - PUT : Mettre à jour une place
+### ========================================
+
+### PUT occuper une place
+PUT {{baseUrl}}/api/place/1
+Content-Type: {{contentType}}
+
+{
+  "estOccupee": true
+}
+
+### PUT libérer une place
+PUT {{baseUrl}}/api/place/1
+Content-Type: {{contentType}}
+
+{
+  "estOccupee": false
+}
+
+### PUT mettre à jour une place inexistante (erreur 404)
+PUT {{baseUrl}}/api/place/999
+Content-Type: {{contentType}}
+
+{
+  "estOccupee": true
+}
+
+### PUT sans corps de requête (erreur validation 400)
+PUT {{baseUrl}}/api/place/1
+Content-Type: {{contentType}}
+
+### ========================================
+### PARTIE 4 - DELETE : Supprimer une place
+### ========================================
+
+### DELETE supprimer une place (d'abord créer une place)
+# Étape 1 : Créer une place à supprimer
+POST {{baseUrl}}/api/place
+Content-Type: {{contentType}}
+
+{
+  "numero": 999,
+  "etage": 9,
+  "description": "Place à supprimer"
+}
+
+### DELETE supprimer la place créée (remplacer {id} par l'ID retourné)
+DELETE {{baseUrl}}/api/place/13
+
+### DELETE supprimer une place inexistante (erreur 404)
+DELETE {{baseUrl}}/api/place/9999
+
+### ========================================
+### PARTIE 5 - Tests d'erreurs
+### ========================================
+
+### Test erreur 404 - Place inexistante
+GET {{baseUrl}}/api/place/999
+
+### Test erreur 404 - Étage sans places
+GET {{baseUrl}}/api/place/etage/99
+
+### Test pagination - Page hors limites
+GET {{baseUrl}}/api/place?page=999&pageSize=5
+
+### Test pagination - Paramètres invalides (seront corrigés automatiquement)
+GET {{baseUrl}}/api/place?page=-1&pageSize=0
+
+### ========================================
+### PARTIE 6 - Scénarios complets
+### ========================================
+
+### Scénario 1 : Créer, Occuper, Libérer, Supprimer
+# Étape 1 : Créer une place
+POST {{baseUrl}}/api/place
+Content-Type: {{contentType}}
+
+{
+  "numero": 777,
+  "etage": 7,
+  "description": "Place test scénario complet"
+}
+
+### Étape 2 : Vérifier le résumé avant occupation
+GET {{baseUrl}}/api/place/resume
+
+### Étape 3 : Occuper la place (remplacer {id})
+PUT {{baseUrl}}/api/place/13
+Content-Type: {{contentType}}
+
+{
+  "estOccupee": true
+}
+
+### Étape 4 : Vérifier le résumé après occupation
+GET {{baseUrl}}/api/place/resume
+
+### Étape 5 : Libérer la place
+PUT {{baseUrl}}/api/place/13
+Content-Type: {{contentType}}
+
+{
+  "estOccupee": false
+}
+
+### Étape 6 : Supprimer la place
+DELETE {{baseUrl}}/api/place/13
+
+### Étape 7 : Vérifier qu'elle n'existe plus (404 attendu)
+GET {{baseUrl}}/api/place/13
+
+###
