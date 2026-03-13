@@ -12,5 +12,15 @@
     "C:\\Users\\SSTECH\\.nuget\\packages\\swashbuckle.aspnetcore.swaggergen\\10.1.4\\swashbuckle.aspnetcore.swaggergen.10.1.4.nupkg.sha512",
     "C:\\Users\\SSTECH\\.nuget\\packages\\swashbuckle.aspnetcore.swaggerui\\10.1.4\\swashbuckle.aspnetcore.swaggerui.10.1.4.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Une erreur s’est produite lors de l’obtention des données de vulnérabilité du package\u00A0: Impossible de charger l'index de service pour la source https://api.nuget.org/v3/index.json.",
+      "projectPath": "D:\\Mes études\\Iset Mahdia\\1ereIOT\\Semestre 2\\WebServices\\ParkingIoT\\ParkingApi\\ParkingApi.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Mes études\\Iset Mahdia\\1ereIOT\\Semestre 2\\WebServices\\ParkingIoT\\ParkingApi\\ParkingApi.csproj",
+      "targetGraphs": []
+    }
+  ]
 }

@@ -12,3 +12,4 @@ D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingCons
 D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingConsole\obj\Debug\net10.0\ParkingConsole.pdb
 D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingConsole\obj\Debug\net10.0\ParkingConsole.genruntimeconfig.cache
 D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingConsole\obj\Debug\net10.0\ref\ParkingConsole.dll
+D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingConsole\obj\Debug\net10.0\ParkingConsole.sourcelink.json

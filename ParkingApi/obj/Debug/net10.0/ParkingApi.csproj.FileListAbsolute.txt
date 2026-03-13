@@ -39,3 +39,4 @@ D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingApi\
 D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingApi\obj\Debug\net10.0\ParkingApi.pdb
 D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingApi\obj\Debug\net10.0\ParkingApi.genruntimeconfig.cache
 D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingApi\obj\Debug\net10.0\ref\ParkingApi.dll
+D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingApi\obj\Debug\net10.0\ParkingApi.sourcelink.json

@@ -1,5 +1,7 @@
 <Solution>
   <Project Path="ParkingApi/ParkingApi.csproj" />
   <Project Path="ParkingConsole/ParkingConsole.csproj" />
+  <Project Path="ParkingGrpc/ParkingGrpc.csproj" />
+  <Project Path="ParkingGrpcClientQuick/ParkingGrpcClientQuick.csproj" />
   <Project Path="ParkingTest/ParkingTest.csproj" />
 </Solution>

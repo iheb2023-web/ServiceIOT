@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+option csharp_namespace = "ParkingGrpc.Protos";
+
+package place;
+
+// =============================================
+// MESSAGES (équivalent des DTOs)
+// =============================================
+
+// Message vide (pour les requêtes sans paramètres)
+message Empty {}
+
+// Une place individuelle
+message PlaceMessage {
+  int32 id = 1;
+  int32 numero = 2;
+  int32 etage = 3;
+  bool est_occupee = 4;
+  string date_derniere_mise_a_jour = 5;
+  string description = 6;
+}
+
+// Liste de places
+message PlaceList {
+  repeated PlaceMessage places = 1;
+}
+
+// Requête pour récupérer une place par ID
+message PlaceRequest {
+  int32 id = 1;
+}
+
+// Réponse avec une place
+message PlaceResponse {
+  PlaceMessage place = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+// Requête pour mettre à jour une place
+message UpdatePlaceRequest {
+  int32 id = 1;
+  bool est_occupee = 2;
+}
+
+// Réponse après mise à jour
+message UpdatePlaceResponse {
+  PlaceMessage place = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+// Requête pour récupérer les places d'un étage
+message EtageRequest {
+  int32 etage = 1;
+}
+
+// Statistiques du parking
+message PlaceStats {
+  int32 total_places = 1;
+  int32 places_libres = 2;
+  int32 places_occupees = 3;
+  double taux_occupation = 4;
+}
+
+// =============================================
+// SERVICE (équivalent d'un contrôleur REST)
+// =============================================
+
+service PlaceService {
+  // Récupérer toutes les places
+  rpc GetAllPlaces (Empty) returns (PlaceList);
+
+  // Récupérer une place par ID
+  rpc GetPlace (PlaceRequest) returns (PlaceResponse);
+
+  // Mettre à jour une place
+  rpc UpdatePlace (UpdatePlaceRequest) returns (UpdatePlaceResponse);
+
+  // Récupérer les places d'un étage spécifique
+  rpc GetPlacesByEtage (EtageRequest) returns (PlaceList);
+
+  // Récupérer les statistiques du parking
+  rpc GetStats (Empty) returns (PlaceStats);
+}

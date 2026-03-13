@@ -19,3 +19,4 @@ D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingTest
 D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingTest\obj\Debug\net10.0\ParkingTest.pdb
 D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingTest\obj\Debug\net10.0\ParkingTest.genruntimeconfig.cache
 D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingTest\obj\Debug\net10.0\ref\ParkingTest.dll
+D:\Mes études\Iset Mahdia\1ereIOT\Semestre 2\WebServices\ParkingIoT\ParkingTest\obj\Debug\net10.0\ParkingTest.sourcelink.json

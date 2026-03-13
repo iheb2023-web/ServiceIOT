@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ParkingTest")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2249190cb82c9620d0fcd6441f45a3579b6f2013")]
 [assembly: System.Reflection.AssemblyProductAttribute("ParkingTest")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ParkingTest")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

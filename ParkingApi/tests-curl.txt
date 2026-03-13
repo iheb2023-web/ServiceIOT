@@ -30,6 +30,41 @@ curl -X GET "http://localhost:5217/api/place/etage/2"
 # GET résumé
 curl -X GET "http://localhost:5217/api/place/resume"
 
+# GET configuration du parking
+curl -X GET "http://localhost:5217/api/place/config"
+
+### ========================================
+### HEALTH CHECKS - Surveillance
+### ========================================
+
+# GET - Vérifier l'état de santé de l'API (simple)
+curl -X GET "http://localhost:5217/health"
+
+# GET - Vérifier l'état de santé détaillé de l'API
+curl -X GET "http://localhost:5217/api/health"
+
+# GET - Ping (liveness check)
+curl -X GET "http://localhost:5217/api/health/ping"
+
+# GET avec Invoke-RestMethod (PowerShell) - Health simple
+Invoke-RestMethod -Uri "http://localhost:5217/health" -Method Get
+
+# GET avec Invoke-RestMethod (PowerShell) - Health détaillé
+Invoke-RestMethod -Uri "http://localhost:5217/api/health" -Method Get
+
+# GET avec Invoke-RestMethod (PowerShell) - Ping
+Invoke-RestMethod -Uri "http://localhost:5217/api/health/ping" -Method Get
+
+### ========================================
+### TEST MIDDLEWARE - Exceptions
+### ========================================
+
+# TEST - Déclencher une exception volontaire (HTTP 500)
+curl -X GET "http://localhost:5217/api/place/test-error"
+
+# TEST avec Invoke-RestMethod (PowerShell)
+Invoke-RestMethod -Uri "http://localhost:5217/api/place/test-error" -Method Get
+
 ### ========================================
 ### POST - Créer une place
 ### ========================================

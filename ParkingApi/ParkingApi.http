@@ -29,6 +29,29 @@ GET {{baseUrl}}/api/place/etage/2
 ### GET résumé du parking
 GET {{baseUrl}}/api/place/resume
 
+### GET configuration du parking
+GET {{baseUrl}}/api/place/config
+
+### ========================================
+### HEALTH CHECKS - Surveillance de l'API
+### ========================================
+
+### GET - Vérifier l'état de santé de l'API (simple)
+GET {{baseUrl}}/health
+
+### GET - Vérifier l'état de santé détaillé de l'API
+GET {{baseUrl}}/api/health
+
+### GET - Ping (liveness check)
+GET {{baseUrl}}/api/health/ping
+
+### ========================================
+### TEST MIDDLEWARE - Déclencher une exception
+### ========================================
+
+### TEST - Déclencher une exception volontaire (HTTP 500)
+GET {{baseUrl}}/api/place/test-error
+
 ### ========================================
 ### PARTIE 2 - POST : Créer une place
 ### ========================================
@@ -182,5 +205,14 @@ DELETE {{baseUrl}}/api/place/13
 
 ### Étape 7 : Vérifier qu'elle n'existe plus (404 attendu)
 GET {{baseUrl}}/api/place/13
+
+###
+
+### ========================================
+### PARTIE 7 - Configuration
+### ========================================
+
+### GET configuration du parking
+GET {{baseUrl}}/api/place/config
 
 ###
